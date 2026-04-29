@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO básica: title, description y meta tags optimizados para Google -->
+<title>AGB Odontología Pereira | Especialistas en Salud Oral</title>
+<meta name="description" content="Clínica odontológica en Pereira, Risaralda. Ortodoncia, blanqueamiento, implantes y más. ¡Agenda tu cita online!">
+<meta name="keywords" content="odontología Pereira, dentista Pereira, ortodoncia Risaralda, blanqueamiento dental">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-dark: #A8843F;
+    --gold-light: #E8D5A8;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE8DE;
+    --dark: #1A1A1A;
+    --mid: #5A5A5A;
+    --light: #888;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--dark); }
+
+  /* =============================================
+     ANNOTATION LABELS
+     ============================================= */
+  .nota-cotizacion {
+    background: #1e293b;
+    color: #94a3b8;
+    font-family: 'Inter', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 7px 16px 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.02em;
+    border-left: 3px solid #6366f1;
+    position: relative;
+    z-index: 10;
+  }
+  .nota-cotizacion .nc-icon { font-size: 13px; flex-shrink: 0; }
+  .nota-cotizacion .nc-tag {
+    color: #818cf8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-right: 2px;
+  }
+  .nota-cotizacion.basico { border-left-color: var(--gold); }
+  .nota-cotizacion.basico .nc-tag { color: var(--gold); }
+
+  /* =============================================
+     POPUP
+     ============================================= */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+
+  .popup-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 0;
+    max-width: 480px;
+    width: 90%;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn { from { opacity:0; transform:scale(0.85) } to { opacity:1; transform:scale(1) } }
+
+  .popup-header {
+    background: linear-gradient(135deg, #F0E8D4, #E8D9BC);
+    padding: 32px 32px 24px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid #e0d0b0;
+  }
+  .popup-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .popup-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .popup-header p { font-size: 13px; color: var(--mid); }
+  .popup-body { padding: 28px 32px 32px; text-align: center; }
+  .popup-body p { font-size: 13.5px; color: var(--mid); line-height: 1.65; margin-bottom: 24px; }
+  .popup-btn {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 13px 32px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+  }
+  .popup-btn:hover { background: var(--gold-dark); }
+  .popup-close {
+    font-size: 12px;
+    color: var(--light);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    text-decoration: underline;
+  }
+  .popup-close-x {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--mid);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* =============================================
+     NAVBAR
+     ============================================= */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid #e5e0d8;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-logo img { height: 38px; width: auto; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-cta { background: var(--gold); color: var(--white) !important; padding: 8px 20px; border-radius: 4px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--gold-dark) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; }
+  @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+  /* =============================================
+     HERO
+     ============================================= */
+  .hero {
+    min-height: 88vh;
+    background: linear-gradient(135deg, #F5EFE4 0%, #EDE3D0 50%, #F5EFE4 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid #e0d5be;
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(201,169,110,0.18) 0%, transparent 55%),
+                      radial-gradient(circle at 80% 20%, rgba(201,169,110,0.10) 0%, transparent 40%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 80px; max-width: 620px; animation: fadeUp 0.9s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px) } to { opacity:1; transform:translateY(0) } }
+  .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--dark); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .hero h1 em { color: var(--gold-dark); font-style: normal; }
+  .hero p { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--white); padding: 13px 28px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  .btn-outline { border: 1.5px solid var(--gold); color: var(--gold-dark); padding: 13px 28px; border-radius: 4px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, color 0.2s; display: inline-block; }
+  .btn-outline:hover { background: var(--gold); color: var(--white); }
+  .hero-image-side { position: absolute; right:0; top:0; bottom:0; width:45%; background: linear-gradient(to left, transparent, #F5EFE4), url('https://placehold.co/700x800/E8D5A8/A8843F?text=Clínica+AGB') center/cover; opacity:0.6; }
+
+  /* =============================================
+     STATS
+     ============================================= */
+  .stats-section { background: var(--white); padding: 48px 80px; display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid #e8e2d8; }
+  .stat-item { text-align: center; padding: 24px 20px; border-right: 1px solid #e8e2d8; }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold-dark); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 12px; color: var(--light); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* =============================================
+     SECTIONS GENERAL
+     ============================================= */
+  .section-inner { padding: 80px 80px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--dark); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 16px; }
+  .section-desc { font-size: 14px; color: var(--mid); line-height: 1.7; max-width: 520px; margin-bottom: 48px; }
+
+  /* =============================================
+     SERVICES (with individual page link)
+     ============================================= */
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .service-card { background: var(--white); border: 1px solid #e8e2d8; border-radius: 10px; padding: 28px 24px; transition: box-shadow 0.25s, transform 0.25s; cursor: pointer; }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(168,132,63,0.12); transform: translateY(-3px); }
+  .service-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+  .service-link { font-size: 12px; font-weight: 600; color: var(--gold-dark); text-decoration: none; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 4px; }
+  .service-link:hover { color: var(--gold); }
+
+  /* =============================================
+     TEAM FLIP CARDS
+     ============================================= */
+  .team-section { background: var(--cream-dark); }
+  .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .flip-card { height: 320px; perspective: 1000px; cursor: pointer; }
+  .flip-card-inner { width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; position: relative; }
+  .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 12px; overflow: hidden; }
+  .flip-front { background: var(--white); border: 1px solid #e8e2d8; display: flex; flex-direction: column; align-items: center; padding: 32px 24px; text-align: center; }
+  .flip-back { background: linear-gradient(135deg, #F0E8D4, #E8D5A8); border: 1px solid #d4b87a; transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 24px; text-align: center; }
+  .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 16px; font-family: 'Playfair Display', serif; }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .team-role { font-size: 12px; color: var(--light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .team-detail { font-size: 12.5px; color: var(--mid); line-height: 1.5; }
+  .flip-back .team-name { color: var(--dark); margin-bottom: 6px; }
+  .flip-back .team-role { color: var(--gold-dark); margin-bottom: 14px; }
+  .flip-back p { font-size: 13px; color: var(--mid); line-height: 1.6; }
+  .flip-hint { font-size: 10px; color: var(--gold); margin-top: 12px; letter-spacing: 0.06em; font-weight: 600; }
+
+  /* =============================================
+     GALLERY WITH FILTERS
+     ============================================= */
+  .gallery-section { background: var(--cream-dark); }
+  .gallery-inner { padding: 80px 80px; }
+  .gallery-inner .section-title { color: var(--dark); }
+  .gallery-inner .section-desc { color: var(--mid); }
+  .filter-buttons { display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
+  .filter-btn { padding: 8px 18px; border-radius: 20px; border: 1.5px solid #d4c9b0; background: var(--white); color: var(--mid); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; letter-spacing: 0.04em; }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+  .photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .photo-item { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; position: relative; cursor: pointer; transition: transform 0.2s; }
+  .photo-item:hover { transform: scale(1.02); }
+  .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-item .photo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); opacity: 0; transition: opacity 0.2s; display: flex; align-items: flex-end; padding: 12px; }
+  .photo-item:hover .photo-overlay { opacity: 1; }
+  .photo-overlay span { font-size: 12px; font-weight: 600; color: var(--white); }
+  .photo-item.hidden { display: none; }
+
+  /* =============================================
+     BEFORE/AFTER SLIDER
+     ============================================= */
+  .slider-wrapper { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid rgba(201,169,110,0.2); }
+  .slides { display: flex; transition: transform 0.45s cubic-bezier(0.4,0,0.2,1); }
+  .slide { min-width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .slide-half { aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .slide-half.antes { background: url('https://placehold.co/560x420/EDE8DE/888?text=Antes') center/cover; }
+  .slide-half.despues { background: url('https://placehold.co/560x420/E8D5A8/A8843F?text=Después') center/cover; }
+  .slide-tag { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.85); color: var(--dark); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+  .slide-tag.gold { background: var(--gold); color: var(--white); }
+  .slider-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+  .slider-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--white); color: var(--gold-dark); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .slider-btn:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .slider-dots { display: flex; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d4c9b0; cursor: pointer; transition: background 0.2s; }
+  .dot.active { background: var(--gold); }
+
+  /* =============================================
+     TESTIMONIALS
+     ============================================= */
+  .testimonials-section { background: var(--cream-dark); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .testimonial-card { background: var(--white); border-radius: 10px; padding: 24px; border: 1px solid #e8e2d8; }
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; }
+  .testimonial-text { font-size: 13.5px; color: var(--mid); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+  .author-name { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .author-sub { font-size: 11px; color: var(--light); }
+
+  /* =============================================
+     FAQ
+     ============================================= */
+  .faq-section { background: var(--white); }
+  .faq-list { max-width: 700px; }
+  .faq-item { border-bottom: 1px solid #e8e2d8; }
+  .faq-question { width: 100%; text-align: left; padding: 18px 0; background: none; border: none; font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; transition: transform 0.3s, background 0.2s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: var(--white); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-size: 13.5px; color: var(--mid); line-height: 1.7; }
+  .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 18px; }
+
+  /* =============================================
+     PRICE CALCULATOR
+     ============================================= */
+  .calc-section { background: var(--cream-dark); }
+  .calc-box { background: var(--white); border-radius: 16px; padding: 40px; border: 1px solid #e8e2d8; max-width: 700px; }
+  .calc-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+  .calc-field { flex: 1; min-width: 180px; }
+  .calc-field label { display: block; font-size: 12px; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 7px; }
+  .calc-field select { width: 100%; padding: 11px 14px; border: 1.5px solid #e0d8cc; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 13.5px; color: var(--dark); background: var(--cream); outline: none; cursor: pointer; }
+  .calc-result { background: linear-gradient(135deg, #F0E8D4, #E8D5A8); border: 1px solid #d4b87a; border-radius: 10px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .calc-result-label { font-size: 13px; color: var(--mid); }
+  .calc-result-price { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--gold-dark); }
+  .calc-note { font-size: 11px; color: #666; margin-top: 12px; }
+
+  /* =============================================
+     BLOG
+     ============================================= */
+  .blog-section { background: var(--cream); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .blog-card { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid #e8e2d8; transition: box-shadow 0.25s, transform 0.25s; }
+  .blog-card:hover { box-shadow: 0 8px 32px rgba(168,132,63,0.10); transform: translateY(-3px); }
+  .blog-thumb { height: 180px; background: url('https://placehold.co/400x180/E8D5A8/A8843F?text=Artículo') center/cover; position: relative; }
+  .blog-thumb-2 { background-image: url('https://placehold.co/400x180/EDE8DE/A8843F?text=Blog+AGB'); }
+  .blog-thumb-3 { background-image: url('https://placehold.co/400x180/F0E8D4/A8843F?text=Salud+Oral'); }
+  .blog-category { position: absolute; top: 12px; left: 12px; background: var(--gold); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; }
+  .blog-body { padding: 20px 22px; }
+  .blog-date { font-size: 11px; color: var(--light); margin-bottom: 8px; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--dark); line-height: 1.35; margin-bottom: 10px; }
+  .blog-excerpt { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+  .blog-link { font-size: 12px; font-weight: 600; color: var(--gold-dark); text-decoration: none; }
+
+  /* =============================================
+     INSTAGRAM
+     ============================================= */
+  .instagram-section { background: var(--white); }
+  .ig-header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+  .ig-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); display: flex; align-items: center; justify-content: center; }
+  .ig-avatar img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid white; }
+  .ig-handle { font-weight: 700; font-size: 14px; color: var(--dark); }
+  .ig-sub { font-size: 12px; color: var(--light); }
+  .ig-follow { margin-left: auto; background: #0095f6; color: var(--white); border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .ig-reels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ig-reels-grid .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+
+  /* =============================================
+     CONTACT + CALENDLY
+     ============================================= */
+  .contact-section { background: var(--cream-dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--mid); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; border: 1.5px solid #e0d8cc; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 13.5px; color: var(--dark); background: var(--white); transition: border-color 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { background: var(--gold); color: var(--white); border: none; padding: 13px 32px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; font-family: 'Inter', sans-serif; }
+  .form-submit:hover { background: var(--gold-dark); }
+  .calendly-placeholder { border: 2px dashed #e0d8cc; border-radius: 12px; padding: 48px 32px; text-align: center; background: var(--white); }
+  .calendly-placeholder .cal-icon { font-size: 40px; margin-bottom: 16px; }
+  .calendly-placeholder h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .calendly-placeholder p { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 20px; }
+  .cal-btn { background: var(--gold); color: var(--white); padding: 11px 24px; border-radius: 6px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+
+  /* =============================================
+     MAP
+     ============================================= */
+  .map-section { background: var(--cream); }
+  .map-wrapper { border-radius: 12px; overflow: hidden; border: 1px solid #e0d8cc; height: 340px; background: url('https://placehold.co/1200x340/d4cebc/A8843F?text=Google+Maps+—+AGB+Odontología+Pereira') center/cover; display: flex; align-items: center; justify-content: center; }
+  .map-pin { background: var(--white); border-radius: 50px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); font-size: 13px; font-weight: 500; color: var(--dark); }
+
+  /* =============================================
+     SEO BADGE
+     ============================================= */
+  .seo-bar { background: #f0fdf4; border-top: 1px solid #86efac; border-bottom: 1px solid #86efac; padding: 10px 80px; display: flex; align-items: center; gap: 20px; font-size: 12px; color: #15803d; flex-wrap: wrap; }
+  .seo-bar strong { color: #166534; }
+  .seo-pill { background: #dcfce7; border: 1px solid #86efac; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+
+  /* =============================================
+     FOOTER
+     ============================================= */
+  footer { background: var(--cream-dark); border-top: 1px solid #e0d5be; color: var(--mid); text-align: center; padding: 32px 40px; font-size: 13px; line-height: 1.7; }
+  footer strong { color: var(--gold-dark); }
+
+  /* =============================================
+     WHATSAPP
+     ============================================= */
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer; z-index: 200; transition: transform 0.2s; text-decoration: none; }
+  .whatsapp-float:hover { transform: scale(1.08) translateY(-2px); }
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* =============================================
+     RESPONSIVE
+     ============================================= */
+  @media (max-width: 900px) {
+    .services-grid, .team-grid, .blog-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .stats-section { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .ig-reels-grid { grid-template-columns: repeat(2,1fr); }
+    .section-inner, .gallery-inner { padding: 60px 32px; }
+    .seo-bar { padding: 10px 32px; }
+    nav { padding: 0 20px; }
+    .hero-content { padding: 60px 32px; }
+    .hero h1 { font-size: 36px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .team-grid, .blog-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .stats-section { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     POPUP  ← POP-UP DE BIENVENIDA CON OFERTA ESPECIAL
+     ============================================= -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <button class="popup-close-x" onclick="closePopup()">✕</button>
+      <div class="popup-tag">Oferta especial</div>
+      <h2>¡Bienvenido a AGB Odontología!</h2>
+      <p>Solo por esta semana tenemos una oferta exclusiva para ti</p>
+    </div>
+    <div class="popup-body">
+      <p>Agenda tu primera consulta de valoración y recibe un <strong style="color:var(--gold-dark)">20% de descuento</strong> en tu primer tratamiento. Válido hasta el 30 de abril.</p>
+      <button class="popup-btn" onclick="closePopup()">Quiero aprovechar la oferta →</button>
+      <button class="popup-close" onclick="closePopup()">No gracias, continuar sin descuento</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- DEMO BANNER -->
+<div style="background:#0f172a; color:#64748b; font-size:12px; text-align:center; padding:10px 20px; font-family:monospace; border-bottom:2px solid #6366f1;">
+  <span style="color:#818cf8; font-weight:700;">⚡ DEMO</span> — Vista previa del sitio web · <span style="color:#6366f1; font-weight:700;">Plan Avanzado</span> · AGB Odontología Pereira &nbsp;|&nbsp; Las anotaciones <span style="color:#94a3b8;">[ // ... ]</span> indican qué incluye la cotización
+</div>
+
+
+<!-- =============================================
+     NAVBAR  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Menú de navegación responsive con hamburguesa para móvil · Diseño mobile-first</span>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <img src="logo.png" alt="AGB Odontología">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Agendar cita</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+
+<!-- =============================================
+     HERO  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Página de inicio con animaciones suaves · Diseño responsive</span>
+</div>
+
+<div class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Especialistas en salud oral · Pereira, Risaralda</p>
+    <h1>Tu sonrisa en manos <em>expertas</em></h1>
+    <p>En AGB Odontología combinamos tecnología de punta con un equipo altamente calificado para ofrecerte tratamientos de excelencia.</p>
+    <div class="hero-buttons">
+      <a href="#contacto" class="btn-primary">Agendar cita</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-image-side"></div>
+</div>
+
+
+<!-- =============================================
+     SEO BÁSICA  ← OPTIMIZACIÓN SEO
+     ============================================= -->
+<div class="nota-cotizacion">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — Optimización SEO básica: meta tags, title, description, keywords y estructura de encabezados optimizados para Google</span>
+</div>
+<div class="seo-bar">
+  <strong>🔍 SEO activo:</strong>
+  <span class="seo-pill">Title optimizado</span>
+  <span class="seo-pill">Meta description</span>
+  <span class="seo-pill">Keywords</span>
+  <span class="seo-pill">URLs amigables</span>
+  <span class="seo-pill">Headings estructurados</span>
+  <span class="seo-pill">Google-ready</span>
+</div>
+
+
+<!-- =============================================
+     STATS  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Contador animado de estadísticas</span>
+</div>
+<div class="stats-section">
+  <div class="stat-item"><div class="stat-number" data-target="1200">0</div><div class="stat-label">Pacientes atendidos</div></div>
+  <div class="stat-item"><div class="stat-number" data-target="8">0</div><div class="stat-label">Años de experiencia</div></div>
+  <div class="stat-item"><div class="stat-number" data-target="15">0</div><div class="stat-label">Tratamientos disponibles</div></div>
+  <div class="stat-item"><div class="stat-number" data-target="98">0</div><div class="stat-label">% de satisfacción</div></div>
+</div>
+
+
+<!-- =============================================
+     SERVICES (páginas individuales)  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion" id="servicios">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Sección de servicios &nbsp;|&nbsp; <span class="nc-tag">Plan Avanzado</span> — Cada servicio tiene su propia página individual con detalle completo (haz clic en "Ver más")</span>
+</div>
+
+<section>
+  <div class="section-inner">
+    <p class="section-label">Nuestros servicios</p>
+    <h2 class="section-title">Todo lo que tu salud oral necesita</h2>
+    <p class="section-desc">Ofrecemos tratamientos de excelencia. Haz clic en cualquier servicio para ver su página individual con precios, duración y preguntas frecuentes.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🦷</div>
+        <h3>Ortodoncia</h3>
+        <p>Brackets metálicos, estéticos y alineadores invisibles para una sonrisa perfecta.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Blanqueamiento</h3>
+        <p>Tratamiento profesional para una sonrisa hasta 8 tonos más blanca en una sesión.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <h3>Implantes</h3>
+        <p>Solución permanente y estética para dientes perdidos con materiales de primera calidad.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🩺</div>
+        <h3>Odontología General</h3>
+        <p>Revisiones, limpiezas, obturaciones y todo el cuidado preventivo que necesitas.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💎</div>
+        <h3>Carillas</h3>
+        <p>Carillas de porcelana para corregir forma, color y alineación de tus dientes.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👶</div>
+        <h3>Odontopediatría</h3>
+        <p>Cuidado especializado para los más pequeños en un ambiente amigable.</p>
+        <a href="#" class="service-link">Ver más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     TEAM FLIP CARDS  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion" id="equipo">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — Sección del equipo médico con flip-cards (pasa el cursor sobre cada tarjeta para ver el perfil)</span>
+</div>
+
+<section class="team-section">
+  <div class="section-inner">
+    <p class="section-label">Nuestro equipo</p>
+    <h2 class="section-title">Los especialistas detrás de tu sonrisa</h2>
+    <p class="section-desc" style="margin-bottom:40px;">Profesionales altamente calificados, apasionados por la salud oral y el bienestar de sus pacientes.</p>
+    <div class="team-grid">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="team-avatar">AG</div>
+            <div class="team-name">Dra. Ana García</div>
+            <div class="team-role">Directora · Ortodoncia</div>
+            <div class="team-detail">Especialista en ortodoncia y ortopedia maxilofacial con 10 años de experiencia.</div>
+            <div class="flip-hint">↻ Pasa el cursor</div>
+          </div>
+          <div class="flip-back">
+            <div class="team-name">Dra. Ana García</div>
+            <div class="team-role">Directora · Ortodoncia</div>
+            <p>Odontóloga U. del Valle. Especialización en Ortodoncia CES Medellín. Miembro de la Sociedad Colombiana de Ortodoncia. 10+ años de experiencia.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="team-avatar">CB</div>
+            <div class="team-name">Dr. Carlos Bedoya</div>
+            <div class="team-role">Implantología</div>
+            <div class="team-detail">Especialista en implantes oseointegrados y cirugía oral con tecnología de última generación.</div>
+            <div class="flip-hint">↻ Pasa el cursor</div>
+          </div>
+          <div class="flip-back">
+            <div class="team-name">Dr. Carlos Bedoya</div>
+            <div class="team-role">Implantología</div>
+            <p>Odontólogo U. de Caldas. Máster en Implantología Oral Avanzada. Más de 500 implantes realizados con éxito en la región.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="team-avatar">LO</div>
+            <div class="team-name">Dra. Laura Ospina</div>
+            <div class="team-role">Estética Dental</div>
+            <div class="team-detail">Referente en blanqueamiento, carillas y diseño de sonrisa en la región cafetera.</div>
+            <div class="flip-hint">↻ Pasa el cursor</div>
+          </div>
+          <div class="flip-back">
+            <div class="team-name">Dra. Laura Ospina</div>
+            <div class="team-role">Estética Dental</div>
+            <p>Odontóloga U. Tecnológica de Pereira. Especialización en Estética Dental. Certificada en diseño digital de sonrisa DSD.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     GALLERY WITH FILTERS  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion" id="galeria">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Galería Antes &amp; Después (slider) &nbsp;|&nbsp; <span class="nc-tag">Plan Avanzado</span> — Galería de fotos completa con filtros por categoría</span>
+</div>
+
+<section class="gallery-section">
+  <div class="gallery-inner">
+    <p class="section-label" style="color:var(--gold);">Nuestro trabajo</p>
+    <h2 class="section-title">Galería &amp; Antes/Después</h2>
+    <p class="section-desc" style="margin-bottom:32px;">Filtra por tratamiento para ver los resultados que más te interesan.</p>
+
+    <!-- Filtros -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="ortodoncia">Ortodoncia</button>
+      <button class="filter-btn" data-filter="blanqueamiento">Blanqueamiento</button>
+      <button class="filter-btn" data-filter="implantes">Implantes</button>
+      <button class="filter-btn" data-filter="estetica">Estética</button>
+    </div>
+
+    <!-- Galería -->
+    <div class="photo-grid" id="photoGrid">
+      <div class="photo-item" data-cat="ortodoncia">
+        <img src="https://placehold.co/400x300/F0E8D4/A8843F?text=Ortodoncia+1" alt="">
+        <div class="photo-overlay"><span>Ortodoncia</span></div>
+      </div>
+      <div class="photo-item" data-cat="blanqueamiento">
+        <img src="https://placehold.co/400x300/EDE8DE/A8843F?text=Blanqueamiento+1" alt="">
+        <div class="photo-overlay"><span>Blanqueamiento</span></div>
+      </div>
+      <div class="photo-item" data-cat="implantes">
+        <img src="https://placehold.co/400x300/E8D5A8/A8843F?text=Implantes+1" alt="">
+        <div class="photo-overlay"><span>Implantes</span></div>
+      </div>
+      <div class="photo-item" data-cat="estetica">
+        <img src="https://placehold.co/400x300/F5EFE4/A8843F?text=Carillas+1" alt="">
+        <div class="photo-overlay"><span>Estética</span></div>
+      </div>
+      <div class="photo-item" data-cat="ortodoncia">
+        <img src="https://placehold.co/400x300/E8D5A8/A8843F?text=Ortodoncia+2" alt="">
+        <div class="photo-overlay"><span>Ortodoncia</span></div>
+      </div>
+      <div class="photo-item" data-cat="blanqueamiento">
+        <img src="https://placehold.co/400x300/EDE8DE/C9A96E?text=Blanqueamiento+2" alt="">
+        <div class="photo-overlay"><span>Blanqueamiento</span></div>
+      </div>
+    </div>
+
+    <!-- Antes/Después slider -->
+    <div style="margin-top:48px;">
+      <p class="section-label" style="color:var(--gold); margin-bottom:20px;">Transformaciones</p>
+      <div class="slider-wrapper">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <div class="slide-half antes"><span class="slide-tag">Antes</span></div>
+            <div class="slide-half despues"><span class="slide-tag gold">Después</span></div>
+          </div>
+          <div class="slide">
+            <div class="slide-half antes" style="background-image:url('https://placehold.co/560x420/EDE8DE/888?text=Antes+2')"><span class="slide-tag">Antes</span></div>
+            <div class="slide-half despues" style="background-image:url('https://placehold.co/560x420/E8D5A8/A8843F?text=Después+2')"><span class="slide-tag gold">Después</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="prev">&#8592;</button>
+        <div class="slider-dots"><div class="dot active" data-index="0"></div><div class="dot" data-index="1"></div></div>
+        <button class="slider-btn" id="next">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     TESTIMONIALS  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico" id="">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Sección de testimonios y reseñas de pacientes</span>
+</div>
+
+<section class="testimonials-section">
+  <div class="section-inner">
+    <p class="section-label">Lo que dicen nuestros pacientes</p>
+    <h2 class="section-title">Testimonios</h2>
+    <p class="section-desc" style="margin-bottom:36px;">La confianza de nuestros pacientes es nuestro mayor logro.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Excelente atención, el equipo es muy profesional y me explicó cada paso del tratamiento. Mi sonrisa nunca había lucido tan bien."</p>
+        <div class="testimonial-author"><div class="author-avatar">M</div><div><div class="author-name">María González</div><div class="author-sub">Ortodoncia · Pereira</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Me hicieron un blanqueamiento increíble, el resultado superó mis expectativas. El ambiente de la clínica es muy tranquilo y acogedor."</p>
+        <div class="testimonial-author"><div class="author-avatar">C</div><div><div class="author-name">Carlos Ramírez</div><div class="author-sub">Blanqueamiento · Dosquebradas</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Los implantes quedaron perfectos, no se notan para nada. La Dra. fue muy paciente y el seguimiento post-tratamiento excelente."</p>
+        <div class="testimonial-author"><div class="author-avatar">L</div><div><div class="author-name">Laura Ospina</div><div class="author-sub">Implantes · Pereira</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     FAQ  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion" id="faq">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — FAQ (preguntas frecuentes) animado con acordeón — abre y cierra cada pregunta</span>
+</div>
+
+<section class="faq-section">
+  <div class="section-inner">
+    <p class="section-label">Preguntas frecuentes</p>
+    <h2 class="section-title">¿Tienes dudas?</h2>
+    <p class="section-desc" style="margin-bottom:36px;">Respondemos las preguntas más comunes de nuestros pacientes.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">¿Los tratamientos son dolorosos? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">La mayoría de nuestros tratamientos se realizan con anestesia local, por lo que el paciente no siente dolor durante el procedimiento. Posterior al tratamiento puede haber molestias leves que se controlan con analgésicos comunes.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">¿Cuánto tiempo dura un tratamiento de ortodoncia? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">La duración varía según el caso de cada paciente, pero en promedio los tratamientos de ortodoncia duran entre 12 y 24 meses. En la primera consulta el especialista puede darte un estimado personalizado.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">¿Manejan convenios con seguros médicos? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Sí, trabajamos con varios convenios y planes de salud. Te recomendamos contactarnos directamente para verificar si tu seguro aplica para los tratamientos que necesitas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">¿Tienen opciones de financiación? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Contamos con planes de financiación flexibles y trabajamos con diferentes entidades crediticias para que puedas acceder a los tratamientos que necesitas sin preocuparte por el pago de una sola vez.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">¿Cómo puedo agendar mi primera cita? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Puedes agendar tu cita directamente a través de nuestro sistema Calendly en la sección de contacto, por WhatsApp, o llamándonos. La primera consulta de valoración no tiene costo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     PRICE CALCULATOR  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — Calculadora interactiva de precios de tratamientos</span>
+</div>
+
+<section class="calc-section">
+  <div class="section-inner">
+    <p class="section-label">Precios</p>
+    <h2 class="section-title">Calcula el costo de tu tratamiento</h2>
+    <p class="section-desc" style="margin-bottom:36px;">Obtén un estimado de precio según el tratamiento y complejidad. Los valores finales se confirman en la consulta.</p>
+    <div class="calc-box">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Tratamiento</label>
+          <select id="calcTreatment" onchange="calcPrice()">
+            <option value="">Selecciona</option>
+            <option value="blanqueamiento">Blanqueamiento dental</option>
+            <option value="ortodoncia">Ortodoncia</option>
+            <option value="implante">Implante unitario</option>
+            <option value="carillas">Carillas de porcelana</option>
+            <option value="limpieza">Limpieza dental</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Complejidad</label>
+          <select id="calcLevel" onchange="calcPrice()">
+            <option value="basico">Básica</option>
+            <option value="medio">Media</option>
+            <option value="avanzado">Avanzada</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div>
+          <div class="calc-result-label">Estimado de inversión</div>
+          <div class="calc-result-price" id="calcOutput">Selecciona un tratamiento</div>
+        </div>
+        <a href="#contacto" class="btn-primary" style="white-space:nowrap;">Agendar valoración</a>
+      </div>
+      <p class="calc-note">* Los valores son estimativos. El precio final se determina en la consulta de valoración gratuita.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     BLOG  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion" id="blog">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — Blog de salud oral con hasta 3 artículos iniciales redactados por el equipo</span>
+</div>
+
+<section class="blog-section">
+  <div class="section-inner">
+    <p class="section-label">Blog de salud oral</p>
+    <h2 class="section-title">Consejos para tu sonrisa</h2>
+    <p class="section-desc" style="margin-bottom:40px;">Artículos escritos por nuestros especialistas para que cuides mejor tu salud oral.</p>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <span class="blog-category">Ortodoncia</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">15 de abril, 2025</div>
+          <div class="blog-title">¿Brackets o alineadores invisibles? Guía para elegir el mejor tratamiento</div>
+          <div class="blog-excerpt">Te explicamos las diferencias, ventajas y desventajas de cada opción para que puedas tomar la mejor decisión.</div>
+          <a href="#" class="blog-link">Leer artículo →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb blog-thumb-2">
+          <span class="blog-category">Prevención</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">8 de abril, 2025</div>
+          <div class="blog-title">5 hábitos diarios que están dañando tus dientes sin que lo sepas</div>
+          <div class="blog-excerpt">Desde morder hielo hasta usar tu cepillo más de 3 meses: los errores más comunes y cómo evitarlos.</div>
+          <a href="#" class="blog-link">Leer artículo →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb blog-thumb-3">
+          <span class="blog-category">Estética</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">1 de abril, 2025</div>
+          <div class="blog-title">Blanqueamiento dental: qué esperar antes, durante y después del tratamiento</div>
+          <div class="blog-excerpt">Todo lo que necesitas saber para llegar preparado a tu sesión de blanqueamiento profesional.</div>
+          <a href="#" class="blog-link">Leer artículo →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     INSTAGRAM  ← AVANZADO
+     ============================================= -->
+<div class="nota-cotizacion">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Avanzado</span> — Integración de Reels y posts de Instagram embebidos directamente en el sitio</span>
+</div>
+
+<section class="instagram-section">
+  <div class="section-inner">
+    <div class="ig-header">
+      <div class="ig-avatar">
+        <img src="logo.png" alt="AGB">
+      </div>
+      <div>
+        <div class="ig-handle">@odontologiapereira.agb</div>
+        <div class="ig-sub">Síguenos en Instagram</div>
+      </div>
+      <a href="https://www.instagram.com/odontologiapereira.agb" target="_blank"><button class="ig-follow">Seguir</button></a>
+    </div>
+    <div class="ig-reels-grid">
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DAcLWNDNB8x/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DAcLWNDNB8x/"></a>
+      </blockquote>
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DXZus0VkbzM/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DXZus0VkbzM/"></a>
+      </blockquote>
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSVmC9gjRWt/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DSVmC9gjRWt/"></a>
+      </blockquote>
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQPvfTRkihZ/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DQPvfTRkihZ/"></a>
+      </blockquote>
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DL3VP1yxqpD/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DL3VP1yxqpD/"></a>
+      </blockquote>
+
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DK3BMKdNvyh/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);padding:0;width:100%;">
+        <a href="https://www.instagram.com/reel/DK3BMKdNvyh/"></a>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     CONTACT + CALENDLY  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico" id="contacto">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Formulario de contacto &amp; agendamiento &nbsp;|&nbsp; <span class="nc-tag">Plan Avanzado</span> — Integración con Calendly para citas online</span>
+</div>
+
+<section class="contact-section">
+  <div class="section-inner">
+    <p class="section-label">Contáctanos</p>
+    <h2 class="section-title">Agenda tu cita</h2>
+    <p class="section-desc" style="margin-bottom:40px;">Escríbenos o selecciona el horario que mejor te quede directamente en nuestro calendario.</p>
+    <div class="contact-grid">
+      <div>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+57 300 000 0000"></div>
+          <div class="form-group"><label>Servicio de interés</label><select><option>Selecciona un servicio</option><option>Ortodoncia</option><option>Blanqueamiento</option><option>Implantes</option><option>Odontología General</option></select></div>
+          <div class="form-group"><label>Mensaje</label><textarea placeholder="Cuéntanos en qué podemos ayudarte..."></textarea></div>
+          <button class="form-submit" type="submit">Enviar mensaje →</button>
+        </form>
+      </div>
+      <div>
+        <div class="calendly-placeholder">
+          <div class="cal-icon">📅</div>
+          <h3>Agenda tu cita online</h3>
+          <p>Selecciona el día y hora que prefieras directamente en nuestro calendario. Sin llamadas, sin esperas.</p>
+          <button class="cal-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Ver disponibilidad en Calendly
+          </button>
+          <p style="font-size:11px; color:#aaa; margin-top:14px;">Aquí se integrará tu calendario de Calendly real</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =============================================
+     MAP  (básico +)
+     ============================================= -->
+<div class="nota-cotizacion basico">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Mapa de Google Maps con ubicación de la clínica</span>
+</div>
+
+<section class="map-section">
+  <div class="section-inner">
+    <p class="section-label">Encuéntranos</p>
+    <h2 class="section-title" style="margin-bottom:8px;">Nuestra ubicación</h2>
+    <p class="section-desc" style="margin-bottom:28px;">Estamos ubicados en Pereira, Risaralda. Ven a visitarnos.</p>
+    <div class="map-wrapper">
+      <div class="map-pin">📍 AGB Odontología · Pereira, Risaralda</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo.png" alt="AGB" style="height:40px; margin-bottom:16px; opacity:0.7;"><br>
+  <strong>AGB Odontología Pereira</strong><br>
+  @odontologiapereira.agb · Pereira, Colombia<br><br>
+  <span style="font-size:11px; color:#555;">🔒 Sitio protegido con certificado SSL (HTTPS)</span>
+</footer>
+
+
+<!-- WHATSAPP FLOAT (básico +) -->
+<div class="nota-cotizacion basico" style="position:fixed; bottom:96px; left:0; width:auto; max-width:320px; z-index:300; border-radius:0 6px 6px 0; font-size:10px;">
+  <span class="nc-icon">💬</span>
+  <span><span class="nc-tag">Plan Básico</span> — Botón flotante WhatsApp</span>
+</div>
+
+<a href="#" class="whatsapp-float">
+  <svg viewBox="0 0 32 32"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.47.675 4.786 1.847 6.773L2 30l7.435-1.818A13.94 13.94 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.558 11.558 0 01-5.893-1.617l-.422-.252-4.41 1.078 1.108-4.296-.276-.44A11.562 11.562 0 014.4 16C4.4 9.592 9.592 4.4 16 4.4c6.408 0 11.6 5.192 11.6 11.6 0 6.408-5.192 11.6-11.6 11.6zm6.35-8.677c-.347-.174-2.057-1.015-2.376-1.13-.32-.116-.552-.174-.785.174-.232.347-.9 1.13-1.103 1.362-.202.232-.405.261-.752.087-.347-.174-1.464-.54-2.788-1.72-1.03-.919-1.724-2.052-1.927-2.4-.202-.347-.021-.535.152-.708.156-.155.347-.405.52-.607.174-.202.232-.347.347-.578.116-.232.058-.434-.029-.607-.087-.174-.785-1.89-1.074-2.588-.283-.68-.57-.587-.785-.598l-.668-.011c-.232 0-.607.087-.925.434-.318.347-1.216 1.188-1.216 2.895s1.246 3.357 1.42 3.588c.174.232 2.453 3.745 5.942 5.252.83.358 1.478.572 1.983.733.833.265 1.592.228 2.19.138.668-.1 2.057-.84 2.348-1.652.29-.812.29-1.508.202-1.652-.086-.144-.318-.232-.665-.406z"/></svg>
+</a>
+
+
+<!-- Instagram embed script -->
+<script async src="//www.instagram.com/embed.js"></script>
+
+<!-- SCRIPTS -->
+<script>
+  // Popup
+  function closePopup() { document.getElementById('popup').style.display = 'none'; }
+
+  // Animated counter
+  const statsObs = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = +el.dataset.target;
+      const suffix = target === 98 ? '%+' : '+';
+      let n = 0; const step = target / 60;
+      const t = setInterval(() => { n = Math.min(n + step, target); el.textContent = Math.floor(n).toLocaleString() + suffix; if (n >= target) clearInterval(t); }, 20);
+    });
+    statsObs.disconnect();
+  }, { threshold: 0.3 });
+  statsObs.observe(document.querySelector('.stats-section'));
+
+  // Slider
+  let cur = 0;
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.querySelectorAll('.dot');
+  function goTo(n) { cur = (n + 2) % 2; slidesEl.style.transform = `translateX(-${cur * 100}%)`; dotsEl.forEach((d,i) => d.classList.toggle('active', i === cur)); }
+  document.getElementById('prev').addEventListener('click', () => goTo(cur - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(cur + 1));
+  dotsEl.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.index)));
+  setInterval(() => goTo(cur + 1), 4500);
+
+  // Gallery filters
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.photo-item').forEach(item => {
+        item.classList.toggle('hidden', f !== 'all' && item.dataset.cat !== f);
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Price calculator
+  const prices = {
+    blanqueamiento: { basico: '$280.000', medio: '$420.000', avanzado: '$580.000' },
+    ortodoncia:     { basico: '$2.200.000', medio: '$3.500.000', avanzado: '$5.000.000' },
+    implante:       { basico: '$2.800.000', medio: '$3.800.000', avanzado: '$5.200.000' },
+    carillas:       { basico: '$400.000 c/u', medio: '$600.000 c/u', avanzado: '$900.000 c/u' },
+    limpieza:       { basico: '$90.000', medio: '$130.000', avanzado: '$180.000' },
+  };
+  function calcPrice() {
+    const t = document.getElementById('calcTreatment').value;
+    const l = document.getElementById('calcLevel').value;
+    document.getElementById('calcOutput').textContent = t && prices[t] ? prices[t][l] + ' COP' : 'Selecciona un tratamiento';
+  }
+</script>
+
+</body>
+</html>
